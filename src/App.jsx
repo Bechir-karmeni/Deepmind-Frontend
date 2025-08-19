@@ -10,13 +10,15 @@ import LayoutComponent from "./components/LayoutModel/LayoutComponent";
 import Profile from "./components/Profile/Profile";
 import SendAssessment from "./pages/Assessement/AssessementPage";
 import BigFiveTest from "./pages/Assessement/BigFiveTest";
+import KarasekTest from "./pages/Assessement/KarasekTest";
+import MaslachTest from "./pages/Assessement/MaslachTest";
+import Employees from "./pages/Employees";
+import Scheduling from "./pages/Scheduling";
 
 // 🆕 Temporary dummy components (replace these with real ones later)
-const Employees = () => <h1>Employee Management Page</h1>;
 const Analytics = () => <h1>Mental Health Analytics Page</h1>;
 
 const Interventions = () => <h1>Early Interventions Page</h1>;
-const Scheduling = () => <h1>Scheduling Page</h1>;
 const Reports = () => <h1>Reports & Insights Page</h1>;
 
 function App() {
@@ -27,7 +29,8 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignUpPage />} />
         <Route path="/big-five" element={<BigFiveTest />} />
-
+        <Route path="/karasek" element={<KarasekTest />} />
+        <Route path="/maslach" element={<MaslachTest />} />
         {/* Dashboard Route */}
         <Route
           path="/dashboard"

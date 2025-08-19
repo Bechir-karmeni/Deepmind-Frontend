@@ -175,5 +175,140 @@
 }
 .b5-report-par {
   margin: 8px 0 0;
+  color: #0969f0;
+}
+.b5-input {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 220px;
+}
+.b5-ai-report {
+  margin-top: 12px;
+}
+.b5-ai-report {
+  margin-top: 16px;
+}
+/* ===== Scheduling ===== */
+.sched-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.sched-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sched-title h2 {
+  margin: 0;
+}
+.sched-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sched-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.sched-weekday {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 4px;
+}
+.sched-cell {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  min-height: 110px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.sched-cell.is-out {
+  background: #f8fafc;
+  color: #94a3b8;
+}
+.sched-day {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+.sched-events {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sched-event {
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* color tags */
+.tag-assessment {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+.tag-workshop {
+  background: #ecfeff;
+  border-color: #a5f3fc;
+  color: #155e75;
+}
+.tag-coaching {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+.tag-team {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+.tag-survey {
+  background: #fef9c3;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.tag-reminder {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+.tag-retro {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+.tag-report {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
   color: #334155;
+}
+
+.sched-legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sched-pill {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
 }

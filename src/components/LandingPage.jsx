@@ -75,16 +75,6 @@ const LandingPage = () => {
                 See How It Works
               </button>
             </div>
-
-            <div className="trust-strip" aria-label="Trusted by">
-              <span className="trust-text">Trusted by teams who care about people</span>
-              <ul className="trust-logos">
-                <li className="trust-pill">EY Partner</li>
-                <li className="trust-pill">Open Startup</li>
-                <li className="trust-pill">Mazam</li>
-                <li className="trust-pill">NovaCloud</li>
-              </ul>
-            </div>
           </div>
         </section>
 

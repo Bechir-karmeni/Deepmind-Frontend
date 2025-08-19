@@ -1,5 +1,5 @@
 // Dashboard.jsx
-import React from 'react';
+import React from "react";
 import {
   Users,
   Bell,
@@ -8,69 +8,102 @@ import {
   Heart,
   FileText,
   MessageSquare,
-  TrendingUp
-} from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import StatCard from '../../shared/cards/StatCard.jsx';
-import ActivityCard from '../../shared/cards/ActivityCard.jsx';
-import './Dashboard.css';
+  TrendingUp,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import StatCard from "../../shared/cards/StatCard.jsx";
+import ActivityCard from "../../shared/cards/ActivityCard.jsx";
+import "./Dashboard.css";
 
 const Dashboard = () => {
   const navigate = useNavigate();
 
   const statData = [
     {
-      label: 'Total Employees',
-      value: '1,247',
-      change: '+12% from last month',
+      label: "Total Employees",
+      value: "1,247",
+      change: "+12% from last month",
       icon: <Users className="stat-icon" />,
-      color: 'green'
+      color: "green",
     },
     {
-      label: 'Active Assessments',
-      value: '342',
-      change: '+8% from last week',
+      label: "Active Assessments",
+      value: "342",
+      change: "+8% from last week",
       icon: <FileText className="stat-icon" />,
-      color: 'blue'
+      color: "blue",
     },
     {
-      label: 'Peer Connections',
-      value: '892',
-      change: '+15% this month',
+      label: "Peer Connections",
+      value: "892",
+      change: "+15% this month",
       icon: <MessageSquare className="stat-icon" />,
-      color: 'purple'
+      color: "purple",
     },
     {
-      label: 'Wellness Score',
-      value: '87%',
-      change: '+3% improvement',
-      icon: <Heart className="stat-icon" />,
-      color: 'green'
-    }
+      label: "Big Five Assessment",
+      value: "37%",
+      change: "+25% from Yesterday",
+      icon: <FileText className="stat-icon" />,
+      color: "green",
+    },
+
+    {
+      label: "Maslach Assessment",
+      value: "67%",
+      change: "+30% from Yesterday",
+      icon: <FileText className="stat-icon" />,
+      color: "green",
+    },
+
+    {
+      label: "Karasek Assessment",
+      value: "50%",
+      change: "+3% from Yesterday",
+      icon: <FileText className="stat-icon" />,
+      color: "green",
+    },
   ];
 
   const activityData = [
     {
       icon: <User className="activity-icon" />,
-      color: 'green',
-      main: 'New employee assessment completed',
-      sub: 'Sarah Mitchell completed her wellness check-in',
-      time: '2 min ago'
+      color: "green",
+      main: "New employee assessment completed",
+      sub: "Riadh Zekri completed his Big Five Test",
+      time: "40 min ago",
     },
+
+    {
+      icon: <User className="activity-icon" />,
+      color: "green",
+      main: "New employee assessment completed",
+      sub: "Riadh Zekri completed his Maslach Test",
+      time: "50 min ago",
+    },
+
+    {
+      icon: <User className="activity-icon" />,
+      color: "green",
+      main: "New employee assessment completed",
+      sub: "Riadh Zekri completed his Karasek Test",
+      time: "20 min ago",
+    },
+
     {
       icon: <MessageSquare className="activity-icon" />,
-      color: 'blue',
-      main: 'Peer support session scheduled',
-      sub: 'Team Building session for Marketing dept.',
-      time: '15 min ago'
+      color: "blue",
+      main: "Peer support session scheduled",
+      sub: "Team Building session for Marketing dept.",
+      time: "15 min ago",
     },
     {
       icon: <TrendingUp className="activity-icon" />,
-      color: 'purple',
-      main: 'Weekly wellness report generated',
-      sub: 'Overall wellness scores increased by 3%',
-      time: '1 hour ago'
-    }
+      color: "purple",
+      main: "Weekly wellness report generated",
+      sub: "Overall wellness scores increased by 3%",
+      time: "1 hour ago",
+    },
   ];
 
   return (

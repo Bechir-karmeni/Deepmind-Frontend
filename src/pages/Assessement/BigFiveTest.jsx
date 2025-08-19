@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import "./BigFiveTest.css";
 import { Download, RotateCcw, ArrowRight, ArrowLeft } from "lucide-react";
 import {
@@ -10,6 +10,11 @@ import {
   Tooltip,
   ResponsiveContainer,
   Legend,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
+  Radar,
 } from "recharts";
 
 // Lazy-load PDF libs to avoid SSR/bundle issues
@@ -594,9 +599,75 @@ function LikertRow({ q, value, onChange, lang }) {
   );
 }
 
+function buildAnswerLines(lang, answers) {
+  return QUESTIONS.map((q, i) => {
+    const v = answers[q.id];
+    return `${i + 1}. ${q[lang]}: ${v ?? "-"}`;
+  }).join("\n");
+}
+
+function buildLLMPrompt(answersText) {
+  return `
+You are an expert psychologist. A client completed the Big Five personality test. Their responses (1 = Strongly Disagree, 5 = Strongly Agree) are:
+
+${answersText}
+
+Write a long, detailed psychological report with clear section headings, including:
+- Big Five trait analysis
+- Strengths and weaknesses
+- Cognitive and emotional patterns
+- Suggested career paths
+- Social behaviors and recommendations
+
+Use professional, clinical language. Be specific and actionable.
+`.trim();
+}
+
 export default function BigFiveTest() {
-  const [lang, setLang] = useState("fr");
   const [step, setStep] = useState(0);
+
+  // --- AI report state ---
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiReport, setAiReport] = useState("");
+  useEffect(() => {
+    if (step > totalPages && !aiReport && !aiLoading) {
+      generateAIReport();
+    }
+  }, [step]);
+
+  // --- call OpenAI directly from the browser ---
+  async function generateAIReport() {
+    setAiLoading(true);
+    setAiReport("");
+
+    const answersText = buildAnswerLines(lang, answers);
+    const prompt = buildLLMPrompt(answersText);
+
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization:
+            "Bearer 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",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini", // you can change to "gpt-4o" if you prefer
+          temperature: 0.7,
+          messages: [{ role: "user", content: prompt }],
+        }),
+      });
+      const data = await res.json();
+      const text = data?.choices?.[0]?.message?.content || "No response.";
+      setAiReport(text);
+    } catch (err) {
+      setAiReport("Error: " + (err?.message || "Request failed"));
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
+  const [lang, setLang] = useState("fr");
   const [answers, setAnswers] = useState({});
 
   const questionsPerPage = 3;
@@ -630,7 +701,7 @@ export default function BigFiveTest() {
           <h1 className="b5-title">{t.appTitle}</h1>
           <div className="b5-progress-label">{t.progress}</div>
         </div>
-        <div className="b5-actions">
+        <div className="b5-actions" style={{ display: "flex", gap: 8, alignItems: "center" }}>
           <select
             className="b5-select"
             value={lang}
@@ -640,13 +711,13 @@ export default function BigFiveTest() {
             <option value="fr">Français</option>
             <option value="en">English</option>
           </select>
-        </div>
-      </div>
-
+        </div>{" "}
+        {/* closes .b5-actions */}
+      </div>{" "}
+      {/* ✅ closes .b5-topbar */}
       <div className="b5-progress">
         <div className="b5-progress-bar" style={{ width: `${step === 0 ? 0 : percent}%` }} />
       </div>
-
       {/* Content */}
       <div className="b5-container">
         {step === 0 && (
@@ -710,10 +781,12 @@ export default function BigFiveTest() {
           <div id="results-root">
             <div className="b5-results-head">
               <h2>{t.resultTitle}</h2>
+
               <div className="b5-results-actions">
                 <button className="b5-btn outline" onClick={downloadResultsAsPDF}>
                   <Download size={18} /> {t.download}
                 </button>
+
                 <button
                   className="b5-btn"
                   onClick={() => {
@@ -725,8 +798,27 @@ export default function BigFiveTest() {
                 </button>
               </div>
             </div>
+
+            {/* 🚀 AI Report goes here, right UNDER the title */}
+            {aiLoading && (
+              <div className="b5-card b5-ai-report">
+                <div className="b5-card-title">{lang === "fr" ? "Rapport IA" : "AI Report"}</div>
+                <div className="b5-report">
+                  {lang === "fr" ? "Génération en cours..." : "Generating report..."}
+                </div>
+              </div>
+            )}
+
+            {aiReport && (
+              <div className="b5-card b5-ai-report">
+                <div className="b5-card-title">{lang === "fr" ? "Rapport IA" : "AI Report"}</div>
+                <div className="b5-report" style={{ whiteSpace: "pre-wrap" }}>
+                  {aiReport}
+                </div>
+              </div>
+            )}
+
             {/* Narrative Report */}
-            <ReportPanel scores={scores} lang={lang} />
 
             <div className="b5-card">
               <div className="b5-card-title">{t.overview}</div>
@@ -747,7 +839,7 @@ export default function BigFiveTest() {
               </div>
             </div>
 
-            {/* Trait tabs simplified: render 5 blocks */}
+            {/* Trait cards */}
             {["N", "E", "O", "A", "C"].map((trait) => {
               const facets = i18n[lang].descriptions[trait].facets;
               const bars = facets.map((f) => ({
@@ -786,10 +878,21 @@ export default function BigFiveTest() {
                 </div>
               );
             })}
+
+            {/* ✅ AI Report block INSIDE results-root */}
+
+            <div className="b5-card">
+              <div className="b5-card-title"></div>
+              <div className="b5-card-sub">
+                {lang === "fr"
+                  ? "Généré côté client à partir de vos réponses."
+                  : "Generated client-side from your responses."}
+              </div>
+              <div className="b5-report" style={{ whiteSpace: "pre-wrap" }}></div>
+            </div>
           </div>
         )}
       </div>
-
       <div className="b5-footer">© {new Date().getFullYear()} • DeepMind</div>
     </div>
   );
